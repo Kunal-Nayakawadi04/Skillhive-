@@ -1,0 +1,59 @@
+@use "./variables" as *;
+
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+@mixin container() {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $page-padding;
+}
+
+@mixin button-base($bg: $primary-600, $color: #fff) {
+  appearance: none;
+  border: 0;
+  border-radius: $radius-md;
+  padding: 10px 16px;
+  font-weight: 600;
+  background: $bg;
+  color: $color;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast, box-shadow $transition-fast, filter $transition-fast;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+    filter: brightness(0.98);
+  }
+}
+
+@mixin elevation($size: md) {
+  @if $size ==sm {
+    box-shadow: $shadow-sm;
+  }
+
+  @else if $size ==md {
+    box-shadow: $shadow-md;
+  }
+
+  @else if $size ==lg {
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin glass($alpha: 0.5) {
+  background: rgba(255, 255, 255, $alpha);
+  backdrop-filter: saturate(180%) blur(8px);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}

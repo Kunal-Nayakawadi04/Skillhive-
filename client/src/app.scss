@@ -1,0 +1,34 @@
+@use "./styles/variables" as *;
+@use "./styles/mixins" as *;
+@use "./styles/animations";
+@use "./styles/base";
+@use "./styles/utilities";
+
+* {
+  .link {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+/* Global enhancements */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main, .content {
+  flex: 1 1 auto;
+}
+
+/* Improve link and interactive states */
+a, button, .btn {
+  transition: color $transition-fast, background-color $transition-fast, border-color $transition-fast, box-shadow $transition-fast, transform $transition-fast;
+}
+
+/* Utility opt-ins for existing components: safely no-op if not used */
+.elevate-sm { box-shadow: $shadow-sm; }
+.elevate-md { box-shadow: $shadow-md; }
+.elevate-lg { box-shadow: $shadow-lg; }
+

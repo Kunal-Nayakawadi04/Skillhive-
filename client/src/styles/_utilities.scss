@@ -1,0 +1,83 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.shadow-sm {
+  box-shadow: $shadow-sm;
+}
+
+.shadow-md {
+  box-shadow: $shadow-md;
+}
+
+.shadow-lg {
+  box-shadow: $shadow-lg;
+}
+
+.rounded-sm {
+  border-radius: $radius-sm;
+}
+
+.rounded-md {
+  border-radius: $radius-md;
+}
+
+.rounded-lg {
+  border-radius: $radius-lg;
+}
+
+.rounded-xl {
+  border-radius: $radius-xl;
+}
+
+.glass {
+  @include glass(0.45);
+}
+
+.hover-raise {
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.hover-glow {
+  transition: box-shadow $transition-base, transform $transition-fast;
+
+  &:hover {
+    box-shadow: 0 16px 48px rgba(99, 102, 241, 0.25);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-primary {
+  @include button-base($primary-600, #fff);
+}
+
+.btn-ghost {
+  @include button-base(#ffffff, $primary-700);
+  background: #fff;
+  border: 1px solid $primary-200;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, $primary-500, $accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid $gray-200;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast, box-shadow $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: $primary-200;
+  }
+}

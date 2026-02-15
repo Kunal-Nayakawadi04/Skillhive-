@@ -1,0 +1,76 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: $gray-900;
+  background: linear-gradient(180deg, $gray-50, #fff);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Form elements */
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: $radius-sm;
+  border: 1px solid $gray-200;
+  padding: 10px 12px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: $primary-400;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Container helper */
+.container {
+  @include container();
+}
+
+/* Headings spacing */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 12px 0;
+  color: $gray-700;
+}
